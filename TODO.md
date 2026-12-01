@@ -4,6 +4,7 @@
 - [ ] Create the `approved` and `priority: *` labels and enable GitHub Pages (source: GitHub Actions)
 - [ ] `DESIGN.md`: purpose and the module's decisions, agreed before the code
 - [ ] Class validation against gridlabd's source (see `src/mymodule/_validate/`)
+- [ ] `DATAMODEL.json` and `DATAMODEL.md` regenerated for the module's classes, with `REFERENCES` (and `GROUPS` if needed) in `.github/datamodel.py`
 - [ ] First release (`YEAR.MONTH.0`)
 
 # Module
