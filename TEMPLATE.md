@@ -68,7 +68,16 @@ Work on a branch, through pull requests that reference approved issues
    in `src/NAME/_test/test_NAME_autotest.py`. Update `MODULES` and
    `CLASSES` in `src/NAME/_test/test_NAME_module.py`, replace the
    `myclass` tests, and add a `test_NAME_<topic>.py` per group of classes.
-6. **Documents.** Update the package docstring, `README.md` (its examples
+6. **Data dictionary.** In `.github/datamodel.py`, set `REFERENCES` to
+   the classes each `object` property refers to (gridlabd does not
+   publish them; take them from the class docstrings and initialization
+   checks), and, if one diagram of all the classes exceeds Mermaid's
+   50,000-character limit, set `GROUPS` to split it (see
+   `arras-powerflow`). Then run `python3 .github/datamodel.py` to
+   regenerate `DATAMODEL.json` and `DATAMODEL.md`; CI fails while they
+   are out of date. Leave the rest of the script as it is, so that it
+   stays the same in every module repository.
+7. **Documents.** Update the package docstring, `README.md` (its examples
    are doctests), `CLAUDE.md`, `MANIFEST.md`, `TODO.md`, and the READMEs of
    `_test/`, `_test/data/`, and `_validate/`. Search for `TEMPLATE` to find
    what is left: `grep -rn TEMPLATE .`
@@ -76,6 +85,7 @@ Work on a branch, through pull requests that reference approved issues
 ## Keep the template current
 
 When a convention changes in the module repositories (CI, packaging,
-`_base.py`, `_common.py`, the documents), change it here too, so that new
+`_base.py`, `_common.py`, `.github/datamodel.py` outside its
+`REFERENCES` and `GROUPS`, the documents), change it here too, so that new
 modules start from it. The template's own CI runs the placeholder module's
 tests and the manifest check.
